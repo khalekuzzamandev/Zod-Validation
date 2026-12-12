@@ -1,4 +1,4 @@
-import z from "zod"
+import z, { safeParse } from "zod"
 
 // object zod validation here is all zod data declearations system
 const user =z.object({
@@ -10,11 +10,13 @@ const user =z.object({
   id:z.union([z.string(),z.number()]) 
 })
 
-const result = user.parse({
+const result = user.safeParse({
   name: "murad",
   role: "admin",
   email: "murad@gmail.com",
   id: 1,
 });
 
-console.log(result);
+// console.log(result);
+
+
